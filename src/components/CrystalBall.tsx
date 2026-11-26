@@ -86,8 +86,6 @@ export default function CrystalBall({
                     themed.getHSL(themedHsl);
                     return new THREE.Color().setHSL(themedHsl.h, hsl.s, hsl.l);
                 };
-
-                let renderer;
                 const renderer = new THREE.WebGLRenderer({
                     antialias: true,
                     powerPreference: "high-performance",
