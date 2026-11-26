@@ -1,6 +1,7 @@
 // @ts-nocheck
-import React, { useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { GUI } from "lil-gui";
+import HeroFallback from "./HeroFallback";
 
 interface CrystalBallProps {
     sceneOnly?: boolean;
@@ -12,6 +13,8 @@ export default function CrystalBall({
     className = "",
 }: CrystalBallProps) {
     const containerRef = useRef<HTMLDivElement>(null);
+
+    const [sceneFailed, setSceneFailed] = useState(false);
 
     useEffect(() => {
         const eventController = new AbortController();
@@ -85,18 +88,25 @@ export default function CrystalBall({
                 };
 
                 let renderer;
-                try {
-                    renderer = new THREE.WebGLRenderer({
-                        antialias: true,
-                        powerPreference: "high-performance",
-                        alpha: true,
-                    });
-                    rendererInstance = renderer;
-                } catch (e) {
-                    container.innerHTML =
-                        '<div class="fallback text-black p-4">WebGL is not available in this browser.</div>';
-                    throw e;
-                }
+            } catch (error) {
+    if (disposed) return;
+    console.error("Fintar 3D failed to load:", error);
+
+    if (sceneOnly) {
+        eventController.abort();
+        resizeObs?.disconnect();
+        if (rendererInstance) {
+            rendererInstance.setAnimationLoop(null);
+            rendererInstance.domElement.remove();
+            rendererInstance.dispose();
+            rendererInstance = null;
+        }
+        setSceneFailed(true);
+    } else if (containerRef.current) {
+        containerRef.current.innerHTML =
+            '<div class="fallback text-black p-4 z-50 relative bg-white">The 3D scene could not load. Please reload to try again.</div>';
+    }
+};
                 const MAX_DPR = 2;
                 renderer.setPixelRatio(
                     Math.min(window.devicePixelRatio, MAX_DPR),
@@ -2680,7 +2690,7 @@ export default function CrystalBall({
                 className={sceneOnly ? className : undefined}
                 aria-hidden={sceneOnly || undefined}
             />
-
+{sceneOnly && sceneFailed && <HeroFallback className={className} />}
             {!sceneOnly && (
                 <div className='ui'>
                     <div className='wash-top'></div>
