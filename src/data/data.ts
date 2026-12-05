@@ -653,7 +653,6 @@ const content: ContentData = {
         },
         about: {
             title: "Mission & Studio",
-            lead: "Founded by Marina Majdenić—an art historian, literary scholar, and frontend engineer—Web Machine operates as an agile digital studio that brings together specialized creative and technical talent tailored to every project. We treat every client as the one-of-a-kind business they are, approaching each collaboration with genuine curiosity, passion, and uncompromising craft.",
             p1: "01 // Breaking the Template Mold: We replace forgettable, uniform layouts with custom-built digital spaces that reflect your authentic voice and winning strengths.",
             p2: "02 // Bohemian Soul, Logical Core: We pair expressive visual art direction and interactive 3D environments with clean code, speed, and intuitive user flow—so beauty always serves function.",
             p3: "03 // Built on Loyalty & Trust: Quality is how trust is earned. We work openly, reliably, and with full dedication so your digital presence projects the exact confidence your own clients are looking for.",
